@@ -1,0 +1,53 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Objetivos";
+    var culturaMoeda = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Meus objetivos</h1>
+</div>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+}
+
+<section class="mb-5">
+
+</section>
+
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Próximos vencimentos</h2>
+    </div>
+
+    @if (Model.ProximosVencimentosErrorMessage is not null)
+    {
+        <div class="alert alert-warning mb-0" role="alert">@Model.ProximosVencimentosErrorMessage</div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Objetivo</th>
+                                <th>Corretora</th>
+                                <th>Produto</th>
+                                <th>Emissor</th>
+                                <th>Vence</th>
+                                <th class="text-end">Valor Líquido</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</section>

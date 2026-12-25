@@ -1,0 +1,16 @@
+using Application.Repositories;
+using Domain.Corretoras;
+using LumiaFoundation.EFRepository.Repository;
+using Microsoft.EntityFrameworkCore;
+using Persistence.Context;
+
+namespace Persistence.Corretoras;
+
+public class CorretoraRepository(EsqueletoDbContext repositoryContext) : BaseRepository<Corretora>(repositoryContext), ICorretoraRepository
+{
+    public async Task<IEnumerable<Corretora>> GetAllAsync(Guid ownerId, bool trackChanges, CancellationToken cancellationToken) =>
+        await FindByCondition(c => c.OwnerId == ownerId, trackChanges).OrderBy(c => c.Nome).ToListAsync(cancellationToken);
+
+    public async Task<Corretora?> GetAsync(Guid ownerId, Guid corretoraId, bool trackChanges, CancellationToken cancellationToken) =>
+        await FindByCondition(c => c.OwnerId == ownerId && c.Id == corretoraId, trackChanges).SingleOrDefaultAsync(cancellationToken);
+}

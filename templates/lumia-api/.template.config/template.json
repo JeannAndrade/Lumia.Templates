@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Jeann Andrade",
+  "identity": "Lumia.Api.Solution",
+  "name": "Lumia API Solution",
+  "shortName": "lumia-api",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sourceName": "Esqueleto",
+  "symbols": {
+    "nomeMaiusculo": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "name",
+        "toLower": false
+      },
+      "replaces": "ESQUELETO"
+    },
+    "nomeMinusculo": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "name",
+        "toLower": true
+      },
+      "replaces": "esqueleto"
+    },
+    "incluirFront": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "(!incluirFront)",
+          "exclude": [
+            "Presentation/**",
+            "Presentation.Test/**"
+          ]
+        }
+      ]
+    }
+  ]
+}

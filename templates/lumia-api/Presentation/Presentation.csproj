@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lumia.Foundation.AspNetCore.Web" />
+    <PackageReference Include="Lumia.Foundation.Core" />
+
+    <PackageReference Include="Lumia.Foundation.Logger" />
+    <PackageReference Include="Lumia.Foundation.Http.Client" />
+  </ItemGroup>
+
+</Project>
