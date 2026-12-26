@@ -5,7 +5,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /source
 
-COPY global.json ./
+COPY global.json Directory.Build.props Directory.Packages.props ./
 
 # Somente os .csproj de cada cadeia de dependência (Api e Web são independentes).
 COPY Domain/Domain.csproj Domain/
@@ -78,7 +78,7 @@ ENV ESQUELETO_DB_HOST=localhost \
   DBMINORVERSION=3 \
   DBBUILDVERSION=3
 
-RUN dotnet tool install --tool-path /tools dotnet-ef --version 10.0.15
+RUN dotnet tool install --tool-path /tools dotnet-ef --version 11.0.1
 
 # Identificador de runtime compatível com a arquitetura da imagem
 RUN case "$TARGETARCH" in \
